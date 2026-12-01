@@ -1,0 +1,126 @@
+name,seed,solved,solved_episode,final_mean,final_std,eval_last,greedy_success_rate,final_rmse,V_start,final_avg_reward,final_pct_optimal,plan_length,evaluated,sweeps,wall_sec
+Brute_Force_Search_FrozenLake,10,,,,,,,,,,,6,5460,,0.42
+Brute_Force_Search_FrozenLake,11,,,,,,,,,,,6,5460,,0.44
+Brute_Force_Search_FrozenLake,12,,,,,,,,,,,6,5460,,0.43
+Brute_Force_Search_FrozenLake,13,,,,,,,,,,,6,5460,,0.43
+Brute_Force_Search_FrozenLake,14,,,,,,,,,,,6,5460,,0.43
+Dyna_Q_FrozenLake,10,True,1112,1.0,0.0,"[13488, 1.0, 1.0]",,,,,,,,,1.4
+Dyna_Q_FrozenLake,11,True,1033,0.98,0.13999999999999999,"[13516, 1.0, 1.0]",,,,,,,,,1.4
+Dyna_Q_FrozenLake,12,True,1010,1.0,0.0,"[13719, 1.0, 1.0]",,,,,,,,,1.3
+Dyna_Q_FrozenLake,13,True,1048,0.99,0.09949874371066199,"[13624, 1.0, 1.0]",,,,,,,,,1.4
+Dyna_Q_FrozenLake,14,True,1034,0.99,0.09949874371066199,"[13485, 1.0, 1.0]",,,,,,,,,1.3
+Dyna_Q_Plus_FrozenLake,10,True,1079,0.97,0.17058722109231983,"[15457, 1.0, 1.0]",,,,,,,,,1.9
+Dyna_Q_Plus_FrozenLake,11,True,1122,0.99,0.09949874371066199,"[15257, 1.0, 1.0]",,,,,,,,,2.0
+Dyna_Q_Plus_FrozenLake,12,True,1116,0.99,0.09949874371066199,"[15353, 1.0, 1.0]",,,,,,,,,2.0
+Dyna_Q_Plus_FrozenLake,13,True,1061,0.98,0.13999999999999999,"[15536, 0.0, 0.0]",,,,,,,,,2.0
+Dyna_Q_Plus_FrozenLake,14,True,1111,0.96,0.19595917942265423,"[15716, 1.0, 1.0]",,,,,,,,,2.0
+Epsilon_Greedy_Bandit_Bandit10,10,,,,,,,,,1.3554,0.7944,,,,
+Epsilon_Greedy_Bandit_Bandit10,11,,,,,,,,,1.3577,0.7943,,,,
+Epsilon_Greedy_Bandit_Bandit10,12,,,,,,,,,1.3589,0.7861,,,,
+Epsilon_Greedy_Bandit_Bandit10,13,,,,,,,,,1.3648,0.7838,,,,
+Epsilon_Greedy_Bandit_Bandit10,14,,,,,,,,,1.3775,0.8009,,,,
+Expected_SARSA_FrozenLake,10,True,1090,0.99,0.09949874371066199,"[13707, 1.0, 1.0]",,,,,,,,,0.6
+Expected_SARSA_FrozenLake,11,True,1109,0.98,0.13999999999999999,"[13573, 1.0, 1.0]",,,,,,,,,0.6
+Expected_SARSA_FrozenLake,12,True,1025,1.0,0.0,"[13479, 1.0, 1.0]",,,,,,,,,0.6
+Expected_SARSA_FrozenLake,13,True,1122,0.99,0.09949874371066199,"[13526, 1.0, 1.0]",,,,,,,,,0.6
+Expected_SARSA_FrozenLake,14,True,1062,1.0,0.0,"[13875, 1.0, 1.0]",,,,,,,,,0.6
+Gradient_Bandit_Bandit10,10,,,,,,,,,1.487,0.8512,,,,
+Gradient_Bandit_Bandit10,11,,,,,,,,,1.499,0.8595,,,,
+Gradient_Bandit_Bandit10,12,,,,,,,,,1.4959,0.8518,,,,
+Gradient_Bandit_Bandit10,13,,,,,,,,,1.5034,0.8473,,,,
+Gradient_Bandit_Bandit10,14,,,,,,,,,1.5168,0.8616,,,,
+Iterative_Policy_Evaluation_FrozenLake,10,,,,,,,,0.004477,,,,,38,0.003
+Iterative_Policy_Evaluation_FrozenLake,11,,,,,,,,0.004477,,,,,38,0.003
+Iterative_Policy_Evaluation_FrozenLake,12,,,,,,,,0.004477,,,,,38,0.004
+Iterative_Policy_Evaluation_FrozenLake,13,,,,,,,,0.004477,,,,,38,0.004
+Iterative_Policy_Evaluation_FrozenLake,14,,,,,,,,0.004477,,,,,38,0.006
+MC_Control_FrozenLake,10,True,1030,1.0,0.0,"[31062, 1.0, 1.0]",,,,,,,,,1.1
+MC_Control_FrozenLake,11,True,1083,0.99,0.09949874371066199,"[13316, 1.0, 1.0]",,,,,,,,,0.5
+MC_Control_FrozenLake,12,True,1110,0.99,0.09949874371066199,"[13607, 1.0, 1.0]",,,,,,,,,0.5
+MC_Control_FrozenLake,13,True,1017,0.97,0.17058722109231983,"[13395, 1.0, 1.0]",,,,,,,,,0.5
+MC_Control_FrozenLake,14,True,1078,0.98,0.13999999999999999,"[13762, 1.0, 1.0]",,,,,,,,,0.5
+MC_Prediction_FrozenLake,10,,,,,,,0.007351,0.003806,,,,,,0.52
+MC_Prediction_FrozenLake,11,,,,,,,0.008511,0.004541,,,,,,0.51
+MC_Prediction_FrozenLake,12,,,,,,,0.016155,0.0046,,,,,,0.49
+MC_Prediction_FrozenLake,13,,,,,,,0.010035,0.00497,,,,,,0.5
+MC_Prediction_FrozenLake,14,,,,,,,0.007944,0.004665,,,,,,0.51
+n_step_Q_Learning_FrozenLake,10,True,1150,1.0,0.0,"[16105, 1.0, 1.0]",,,,,,,,,0.6
+n_step_Q_Learning_FrozenLake,11,True,1144,0.99,0.09949874371066199,"[15738, 1.0, 1.0]",,,,,,,,,0.6
+n_step_Q_Learning_FrozenLake,12,True,984,0.99,0.09949874371066199,"[16192, 1.0, 1.0]",,,,,,,,,0.6
+n_step_Q_Learning_FrozenLake,13,True,1089,0.99,0.09949874371066199,"[15136, 1.0, 1.0]",,,,,,,,,0.6
+n_step_Q_Learning_FrozenLake,14,True,1099,0.99,0.09949874371066199,"[16105, 1.0, 1.0]",,,,,,,,,0.6
+n_step_SARSA_FrozenLake,10,True,1088,0.99,0.09949874371066199,"[14782, 1.0, 1.0]",,,,,,,,,0.6
+n_step_SARSA_FrozenLake,11,True,1096,0.99,0.09949874371066199,"[14209, 1.0, 1.0]",,,,,,,,,0.6
+n_step_SARSA_FrozenLake,12,True,1062,0.98,0.13999999999999999,"[14686, 1.0, 1.0]",,,,,,,,,0.6
+n_step_SARSA_FrozenLake,13,True,1089,0.99,0.09949874371066199,"[14215, 1.0, 1.0]",,,,,,,,,0.6
+n_step_SARSA_FrozenLake,14,True,1079,0.98,0.13999999999999999,"[14672, 1.0, 1.0]",,,,,,,,,0.6
+Policy_Iteration_FrozenLake,10,,,,,,1.0,,0.95099,,,,,13,0.005
+Policy_Iteration_FrozenLake,11,,,,,,1.0,,0.95099,,,,,13,0.003
+Policy_Iteration_FrozenLake,12,,,,,,1.0,,0.95099,,,,,13,0.003
+Policy_Iteration_FrozenLake,13,,,,,,1.0,,0.95099,,,,,13,0.003
+Policy_Iteration_FrozenLake,14,,,,,,1.0,,0.95099,,,,,13,0.003
+Policy_Iteration_FrozenLake8x8,10,,,,,,1.0,,0.877521,,,,,29,0.01
+Policy_Iteration_FrozenLake8x8,11,,,,,,1.0,,0.877521,,,,,29,0.01
+Policy_Iteration_FrozenLake8x8,12,,,,,,1.0,,0.877521,,,,,29,0.011
+Policy_Iteration_FrozenLake8x8,13,,,,,,1.0,,0.877521,,,,,29,0.011
+Policy_Iteration_FrozenLake8x8,14,,,,,,1.0,,0.877521,,,,,29,0.011
+Prioritized_Sweeping_FrozenLake,10,True,1107,0.99,0.09949874371066199,"[13576, 1.0, 1.0]",,,,,,,,,2.1
+Prioritized_Sweeping_FrozenLake,11,True,1096,0.99,0.09949874371066199,"[13281, 1.0, 1.0]",,,,,,,,,1.7
+Prioritized_Sweeping_FrozenLake,12,True,990,0.99,0.09949874371066199,"[13572, 1.0, 1.0]",,,,,,,,,2.1
+Prioritized_Sweeping_FrozenLake,13,True,1020,0.99,0.09949874371066199,"[13508, 1.0, 1.0]",,,,,,,,,2.2
+Prioritized_Sweeping_FrozenLake,14,True,1088,0.99,0.09949874371066199,"[13633, 1.0, 1.0]",,,,,,,,,2.1
+Q_Learning_FrozenLake,10,True,1069,0.99,0.09949874371066199,"[14007, 1.0, 1.0]",,,,,,,,,0.5
+Q_Learning_FrozenLake,11,True,1092,0.98,0.13999999999999999,"[13873, 1.0, 1.0]",,,,,,,,,0.5
+Q_Learning_FrozenLake,12,True,1055,0.95,0.21794494717703375,"[14005, 1.0, 1.0]",,,,,,,,,0.5
+Q_Learning_FrozenLake,13,True,1111,0.99,0.09949874371066199,"[13591, 1.0, 1.0]",,,,,,,,,0.5
+Q_Learning_FrozenLake,14,True,1062,1.0,0.0,"[13875, 1.0, 1.0]",,,,,,,,,0.5
+Q_Learning_FrozenLake8x8,10,True,6171,0.98,0.13999999999999999,"[203544, 1.0, 1.0]",,,,,,,,,6.7
+Q_Learning_FrozenLake8x8,11,True,5483,1.0,0.0,"[207543, 1.0, 1.0]",,,,,,,,,6.5
+Q_Learning_FrozenLake8x8,12,True,5975,1.0,0.0,"[196381, 1.0, 1.0]",,,,,,,,,6.3
+Q_Learning_FrozenLake8x8,13,True,5536,0.98,0.13999999999999999,"[207399, 1.0, 1.0]",,,,,,,,,6.1
+Q_Learning_FrozenLake8x8,14,True,6222,0.97,0.17058722109231983,"[200064, 1.0, 1.0]",,,,,,,,,6.0
+Q_Learning_Taxi,10,True,2615,6.99,3.330150146765157,"[173578, 9.4, 1.0]",,,,,,,,,5.7
+Q_Learning_Taxi,11,True,2308,7.45,3.734635189680513,"[174269, 9.2, 1.0]",,,,,,,,,5.8
+Q_Learning_Taxi,12,False,,7.37,3.7885485347293626,"[173516, 8.6, 1.0]",,,,,,,,,5.7
+Q_Learning_Taxi,13,False,,7.42,3.2378387853628534,"[173101, 8.4, 1.0]",,,,,,,,,5.6
+Q_Learning_Taxi,14,True,2439,7.66,3.2379623222020357,"[174348, 7.6, 1.0]",,,,,,,,,5.5
+SARSA_FrozenLake,10,True,1094,1.0,0.0,"[13596, 1.0, 1.0]",,,,,,,,,0.5
+SARSA_FrozenLake,11,True,1148,0.98,0.13999999999999999,"[13579, 1.0, 1.0]",,,,,,,,,0.5
+SARSA_FrozenLake,12,True,1053,0.99,0.09949874371066199,"[13536, 1.0, 1.0]",,,,,,,,,0.5
+SARSA_FrozenLake,13,True,1106,0.99,0.09949874371066199,"[13424, 1.0, 1.0]",,,,,,,,,0.5
+SARSA_FrozenLake,14,True,1042,0.99,0.09949874371066199,"[13802, 1.0, 1.0]",,,,,,,,,0.5
+SARSA_Lambda_FrozenLake,10,True,1082,0.99,0.09949874371066199,"[15055, 1.0, 1.0]",,,,,,,,,0.6
+SARSA_Lambda_FrozenLake,11,True,1100,1.0,0.0,"[14475, 1.0, 1.0]",,,,,,,,,0.6
+SARSA_Lambda_FrozenLake,12,True,1068,0.99,0.09949874371066199,"[14578, 1.0, 1.0]",,,,,,,,,0.6
+SARSA_Lambda_FrozenLake,13,True,1158,0.99,0.09949874371066199,"[14340, 1.0, 1.0]",,,,,,,,,0.6
+SARSA_Lambda_FrozenLake,14,True,1146,1.0,0.0,"[14791, 1.0, 1.0]",,,,,,,,,0.6
+Softmax_Bandit_Bandit10,10,,,,,,,,,1.4303,0.7407,,,,
+Softmax_Bandit_Bandit10,11,,,,,,,,,1.4349,0.7384,,,,
+Softmax_Bandit_Bandit10,12,,,,,,,,,1.4306,0.7346,,,,
+Softmax_Bandit_Bandit10,13,,,,,,,,,1.4384,0.7266,,,,
+Softmax_Bandit_Bandit10,14,,,,,,,,,1.4522,0.7383,,,,
+TD0_Prediction_FrozenLake,10,,,,,,,0.018845,0.004164,,,,,,0.59
+TD0_Prediction_FrozenLake,11,,,,,,,0.015299,0.003979,,,,,,0.59
+TD0_Prediction_FrozenLake,12,,,,,,,0.006509,0.003459,,,,,,0.61
+TD0_Prediction_FrozenLake,13,,,,,,,0.00727,0.004169,,,,,,0.54
+TD0_Prediction_FrozenLake,14,,,,,,,0.018951,0.0027,,,,,,0.53
+Thompson_Sampling_Bandit10,10,,,,,,,,,1.5087,0.9168,,,,
+Thompson_Sampling_Bandit10,11,,,,,,,,,1.5139,0.9113,,,,
+Thompson_Sampling_Bandit10,12,,,,,,,,,1.5143,0.9161,,,,
+Thompson_Sampling_Bandit10,13,,,,,,,,,1.5192,0.9166,,,,
+Thompson_Sampling_Bandit10,14,,,,,,,,,1.5373,0.9125,,,,
+UCB_Bandit_Bandit10,10,,,,,,,,,1.4768,0.8546,,,,
+UCB_Bandit_Bandit10,11,,,,,,,,,1.4846,0.8591,,,,
+UCB_Bandit_Bandit10,12,,,,,,,,,1.4757,0.85,,,,
+UCB_Bandit_Bandit10,13,,,,,,,,,1.4906,0.8524,,,,
+UCB_Bandit_Bandit10,14,,,,,,,,,1.5037,0.8514,,,,
+Value_Iteration_FrozenLake,10,,,,,,1.0,,0.95099,,,,,7,0.003
+Value_Iteration_FrozenLake,11,,,,,,1.0,,0.95099,,,,,7,0.004
+Value_Iteration_FrozenLake,12,,,,,,1.0,,0.95099,,,,,7,0.002
+Value_Iteration_FrozenLake,13,,,,,,1.0,,0.95099,,,,,7,0.003
+Value_Iteration_FrozenLake,14,,,,,,1.0,,0.95099,,,,,7,0.003
+Value_Iteration_FrozenLake8x8,10,,,,,,1.0,,0.877521,,,,,15,0.009
+Value_Iteration_FrozenLake8x8,11,,,,,,1.0,,0.877521,,,,,15,0.006
+Value_Iteration_FrozenLake8x8,12,,,,,,1.0,,0.877521,,,,,15,0.007
+Value_Iteration_FrozenLake8x8,13,,,,,,1.0,,0.877521,,,,,15,0.008
+Value_Iteration_FrozenLake8x8,14,,,,,,1.0,,0.877521,,,,,15,0.007

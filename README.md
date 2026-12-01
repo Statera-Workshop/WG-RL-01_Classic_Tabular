@@ -1,42 +1,42 @@
 # WG-RL-01 Classic_Tabular
 
-> 강화학습 워킹 그룹 저장소 · 서적 위치: Vol10 Ch01~05 · 실행 장비: Windows CPU · 게임: FrozenLake, 10-armed testbed
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol10 Ch01~05 · Environments: Bandit10, FrozenLake, FrozenLake8x8, Taxi
 
-밴딧·DP·MC·TD·Dyna (표 기반).
+Bandits, dynamic programming, Monte Carlo, TD learning and Dyna (tabular).
 
-이 README의 모델 정보는 워킹 그룹 모델 리스트(엑셀)에서 자동으로 만들었고, 의사코드는 각 코드 파일 머리에서 가져왔습니다.
+Model information in this README is generated from the working-group model list (Excel); each pseudocode block is copied from the header of its code file.
 
-## 모델
+## Models
 
-| ID | 알고리즘 | 기준 → 바뀐 것 | 코드 (게임별 단일 파일) | 상태 | WikiDocs | 서적 |
+| ID | Algorithm | Parent → change | Code (one file per environment) | Status | WikiDocs | Book |
 |---|---|---|---|---|---|---|
-| C01 | Multi-armed Bandit (ε-greedy) | - → 표본 평균 가치 + ε 탐색 | [Bandit10](Bandit10/C01_Epsilon_Greedy_Bandit.py) | 완료 | C_01 | V10 01_02 |
-| C02 | UCB | C01 → 신뢰 상한으로 탐색 | [Bandit10](Bandit10/C02_UCB_Bandit.py) | 완료 | C_01 | V10 01_04 |
-| C03 | Gradient Bandit | C01 → 선호도 softmax + 보상 기준선 | [Bandit10](Bandit10/C03_Gradient_Bandit.py) | 완료 | C_01 | V10 01_03 |
-| C04 | Brute-force Search | - → 결정적 정책 열거·평가 | [FrozenLake](FrozenLake/C04_Brute_Force_Search.py) | 완료 | C_02, D(Tab)_01 | V10 01_06 |
-| D01 | Policy Iteration | - → 정책 평가 ↔ 개선 반복 (모델 P 사용) | [FrozenLake](FrozenLake/D01_Policy_Iteration.py)<br>[FrozenLake8x8](FrozenLake8x8/D01_Policy_Iteration.py) | 완료 | D_A0/A2/A4/A6 | V10 03_02 |
-| D02 | Value Iteration | D01 → 평가 1회 + greedy 개선 결합 | [FrozenLake](FrozenLake/D02_Value_Iteration.py)<br>[FrozenLake8x8](FrozenLake8x8/D02_Value_Iteration.py) | 완료 | D_A1/A3/A5/A7 | V10 03_03 |
-| D03 | Monte Carlo Prediction | - → episode 반환 평균으로 V 추정 | [FrozenLake](FrozenLake/D03_MC_Prediction.py) | 완료 | D(Tab)_03 | V10 04_01 |
-| D04 | TD(0) Prediction | D03 → 1-step bootstrap으로 V 추정 | [FrozenLake](FrozenLake/D04_TD0_Prediction.py) | 완료 | D(Tab)_04 | V10 05_01 |
-| D05 | Monte Carlo Control | D03 → ε-soft 정책 개선 | [FrozenLake](FrozenLake/D05_MC_Control.py) | 완료 | D(Tab)_05 | V10 04_02 |
-| D06 | SARSA | D04 → on-policy TD 제어 | [FrozenLake](FrozenLake/D06_SARSA.py) | 완료 | D(Tab)_06.01/06.06 | V10 05_02 |
-| D07 | Q-Learning (Q-Table) | D06 → off-policy max 목표 | [FrozenLake](FrozenLake/D07_Q_Learning.py)<br>[FrozenLake8x8](FrozenLake8x8/D07_Q_Learning.py)<br>[Taxi](Taxi/D07_Q_Learning.py) | 완료 | D(Tab)_06.02/06.07/06.13, E-12 | V10 05_05 |
-| D08 | Expected SARSA | D06 → 다음 행동 기댓값 목표 | [FrozenLake](FrozenLake/D08_Expected_SARSA.py) | 완료 |  | V10 05_05 |
-| D09 | SARSA(λ) | D06 → eligibility trace | [FrozenLake](FrozenLake/D09_SARSA_Lambda.py) | 완료 | D(Tab)_06.03/06.08 | V10 05_03 |
-| D10 | n-step SARSA | D06 → n-step 반환 | [FrozenLake](FrozenLake/D10_n_step_SARSA.py) | 완료 | D(Tab)_06.04/06.09 | V10 05_04 |
-| D11 | Dyna-Q | D07 → 학습한 모델로 계획 갱신 | [FrozenLake](FrozenLake/D11_Dyna_Q.py) | 완료 | D(Tab)_06.05/06.10 | V10 05_07 |
-| D12 | Dyna-Q+ | D11 → 오래 안 간 상태에 탐색 보너스 | [FrozenLake](FrozenLake/D12_Dyna_Q_Plus.py) | 완료 | D(Tab)_06.11 | V10 05_07 |
-| D13 | Prioritized Sweeping (Prioritized Value Iteration) | D11 → 변화 큰 선행 상태부터 갱신 | [FrozenLake](FrozenLake/D13_Prioritized_Sweeping.py) | 완료 | D(Tab)_06.12 | V10 05_07 |
-| C05 | Softmax / Boltzmann Exploration | C01 → 가치의 softmax로 확률적 선택 | [Bandit10](Bandit10/C05_Softmax_Bandit.py) | 완료 |  | V10 01_03 |
-| C06 | Thompson Sampling | C01 → 사후 분포 표본으로 선택 (Beta-Bernoulli / Gaussian) | [Bandit10](Bandit10/C06_Thompson_Sampling.py) | 완료 |  | V10 01_05 |
-| D15 | Iterative Policy Evaluation | - → 고정 정책의 V를 Bellman 기대 방정식 반복으로 | [FrozenLake](FrozenLake/D15_Iterative_Policy_Evaluation.py) | 완료 |  | V10 03_01 |
-| D16 | n-step Q-Learning | D07 → n-step off-policy 목표 (tree backup 비교) | [FrozenLake](FrozenLake/D16_n_step_Q_Learning.py) | 완료 |  | V10 05_06 |
+| C01 | Multi-armed Bandit (ε-greedy) | - → sample-average values + ε exploration | [Bandit10](Bandit10/C01_Epsilon_Greedy_Bandit.py) | Done | C_01 | V10 01_02 |
+| C02 | UCB | C01 → upper-confidence-bound exploration | [Bandit10](Bandit10/C02_UCB_Bandit.py) | Done | C_01 | V10 01_04 |
+| C03 | Gradient Bandit | C01 → softmax over preferences + reward baseline | [Bandit10](Bandit10/C03_Gradient_Bandit.py) | Done | C_01 | V10 01_03 |
+| C04 | Brute-force Search | - → enumerate and evaluate deterministic action sequences | [FrozenLake](FrozenLake/C04_Brute_Force_Search.py) | Done | C_02, D(Tab)_01 | V10 01_06 |
+| D01 | Policy Iteration | - → alternate policy evaluation and greedy improvement (model p) | [FrozenLake](FrozenLake/D01_Policy_Iteration.py)<br>[FrozenLake8x8](FrozenLake8x8/D01_Policy_Iteration.py) | Done | D_A0/A2/A4/A6 | V10 03_02 |
+| D02 | Value Iteration | D01 → max backup instead of expectation | [FrozenLake](FrozenLake/D02_Value_Iteration.py)<br>[FrozenLake8x8](FrozenLake8x8/D02_Value_Iteration.py) | Done | D_A1/A3/A5/A7 | V10 03_03 |
+| D03 | Monte Carlo Prediction | - → first-visit average of returns | [FrozenLake](FrozenLake/D03_MC_Prediction.py) | Done | D(Tab)_03 | V10 04_01 |
+| D04 | TD(0) Prediction | D03 → one-step bootstrap | [FrozenLake](FrozenLake/D04_TD0_Prediction.py) | Done | D(Tab)_04 | V10 05_01 |
+| D05 | Monte Carlo Control | D03 → average returns of (s, a) + ε-greedy improvement | [FrozenLake](FrozenLake/D05_MC_Control.py) | Done | D(Tab)_05 | V10 04_02 |
+| D06 | SARSA | D04 → on-policy TD control | [FrozenLake](FrozenLake/D06_SARSA.py) | Done | D(Tab)_06.01/06.06 | V10 05_02 |
+| D07 | Q-Learning (Q-Table) | D06 → off-policy max target | [FrozenLake](FrozenLake/D07_Q_Learning.py)<br>[FrozenLake8x8](FrozenLake8x8/D07_Q_Learning.py)<br>[Taxi](Taxi/D07_Q_Learning.py) | Done | D(Tab)_06.02/06.07/06.13, E-12 | V10 05_05 |
+| D08 | Expected SARSA | D06 → expected value of the next action as the target | [FrozenLake](FrozenLake/D08_Expected_SARSA.py) | Done |  | V10 05_05 |
+| D09 | SARSA(λ) | D06 → eligibility traces | [FrozenLake](FrozenLake/D09_SARSA_Lambda.py) | Done | D(Tab)_06.03/06.08 | V10 05_03 |
+| D10 | n-step SARSA | D06 → n-step returns | [FrozenLake](FrozenLake/D10_n_step_SARSA.py) | Done | D(Tab)_06.04/06.09 | V10 05_04 |
+| D11 | Dyna-Q | D07 → planning updates from a learned model | [FrozenLake](FrozenLake/D11_Dyna_Q.py) | Done | D(Tab)_06.05/06.10 | V10 05_07 |
+| D12 | Dyna-Q+ | D11 → exploration bonus for long-untried (s, a) | [FrozenLake](FrozenLake/D12_Dyna_Q_Plus.py) | Done | D(Tab)_06.11 | V10 05_07 |
+| D13 | Prioritized Sweeping | D11 → update predecessors of large changes first | [FrozenLake](FrozenLake/D13_Prioritized_Sweeping.py) | Done | D(Tab)_06.12 | V10 05_07 |
+| C05 | Softmax / Boltzmann Exploration | C01 → softmax over value estimates | [Bandit10](Bandit10/C05_Softmax_Bandit.py) | Done |  | V10 01_03 |
+| C06 | Thompson Sampling | C01 → act on a sample from the posterior | [Bandit10](Bandit10/C06_Thompson_Sampling.py) | Done |  | V10 01_05 |
+| D15 | Iterative Policy Evaluation | - → repeated Bellman expectation backups | [FrozenLake](FrozenLake/D15_Iterative_Policy_Evaluation.py) | Done |  | V10 03_01 |
+| D16 | n-step Q-Learning | D07 → n-step off-policy target (uncorrected) | [FrozenLake](FrozenLake/D16_n_step_Q_Learning.py) | Done |  | V10 05_06 |
 
-모델 21개 중 코드가 있는 모델 21개.
+21 of 21 models have code.
 
-## 결과 (보고 시드 10~14)
+## Results (report seeds 10-14)
 
-| 실행 이름 | 시드 수 | 판정 통과 | 통과 episode 평균 | 최종 100 ep 평균 | 기타 지표 (평균) |
+| Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
 |---|---|---|---|---|---|
 | Brute_Force_Search_FrozenLake | 5 | - | - | - | plan_length 6 |
 | Dyna_Q_FrozenLake | 5 | 5/5 | 1047 | 0.992 | - |
@@ -64,33 +64,33 @@
 | n_step_Q_Learning_FrozenLake | 5 | 5/5 | 1093 | 0.992 | - |
 | n_step_SARSA_FrozenLake | 5 | 5/5 | 1083 | 0.986 | - |
 
-원본: results/summary.csv, 곡선: results/curves/
+Source: results/summary.csv; curves: results/curves/
 
-## 실행 (Windows 10, Anaconda Prompt)
+## How to run (Windows 10, Anaconda Prompt)
 
 ```
 conda activate rl
 cd WG-RL-01_Classic_Tabular
-python <게임 폴더>\<ID>_<알고리즘>.py --seed 10
+python <Environment>\<ID>_<Algorithm>.py --seed 10
 ```
 
-결과는 `runs/<알고리즘>_<게임>/seed<k>/`에 `summary.json`, `train.csv`(또는 알고리즘별 CSV), `curve.png`로 남습니다. 같은 결과 폴더가 있으면 건너뜁니다.
+Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV log, `curve.png`). A finished run is skipped when started again.
 
-## 코드 규칙
+## Code conventions
 
-- 알고리즘 × 게임마다 파일 하나이고, 다른 모듈을 import하지 않습니다.
-- `train()` 안의 `# [PC] ...` 주석은 의사코드의 같은 줄이며, 의사코드 순서대로 내려갑니다.
-- 학습 목표에는 `terminated`만 종료로 쓰고 시간 절단(`truncated`)은 bootstrap합니다. 시드는 첫 reset에만 줍니다.
-- 판정: 학습 episode 100개 이동 평균 ≥ Gymnasium `reward_threshold` (FrozenLake는 `is_slippery=False`).
-- 코드는 WG-RL-13의 `tools/build_single.py`가 공통 블록에서 생성합니다. 수정은 생성기에서 합니다.
+- One file per algorithm and environment; no imports from other project modules.
+- `# [PC] ...` comments inside `train()` are the matching pseudocode lines, in pseudocode order.
+- Only `terminated` ends the bootstrap target; time-limit truncation (`truncated`) bootstraps. The seed is given at the first reset only.
+- Judgment: 100-episode moving average of training returns >= the Gymnasium `reward_threshold` (FrozenLake uses `is_slippery=False`).
+- The files are generated from shared blocks by `tools/build_single.py` in WG-RL-13; edit the generator, not the files.
 
-## 의사코드
+## Pseudocode
 
-들여쓰기 1단계 = 공백 4칸, ◀ = 기준 알고리즘 대비 바뀐 줄.
+One indentation level = 4 spaces; ◀ marks a line changed relative to the parent algorithm.
 
-### C01 Multi-armed Bandit (ε-greedy)   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C01 Multi-armed Bandit (ε-greedy)
 
-기준: - · 바뀐 것: 표본 평균 가치 + ε 탐색
+Parent: - · Change: sample-average values + ε exploration
 
 ```text
 Input  : k arms with unknown reward distributions R ~ N(q*(a), 1)
@@ -106,9 +106,9 @@ for run = 1, R_n do   (all runs are simulated in parallel)
 end for
 ```
 
-### C02 UCB   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C02 UCB
 
-기준: C01 · 바뀐 것: 신뢰 상한으로 탐색
+Parent: C01 · Change: upper-confidence-bound exploration
 
 ```text
 Input  : k arms with unknown reward distributions R ~ N(q*(a), 1)
@@ -124,9 +124,9 @@ for run = 1, R_n do   (all runs are simulated in parallel)
 end for
 ```
 
-### C03 Gradient Bandit   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C03 Gradient Bandit
 
-기준: C01 · 바뀐 것: 선호도 softmax + 보상 기준선
+Parent: C01 · Change: softmax over preferences + reward baseline
 
 ```text
 Input  : k arms with unknown reward distributions R ~ N(q*(a), 1)
@@ -142,9 +142,9 @@ for run = 1, R_n do   (all runs are simulated in parallel)
 end for
 ```
 
-### C04 Brute-force Search   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C04 Brute-force Search
 
-기준: - · 바뀐 것: 결정적 정책 열거·평가
+Parent: - · Change: enumerate and evaluate deterministic action sequences
 
 ```text
 Input  : deterministic environment (reset + step), start state s_0
@@ -160,9 +160,9 @@ for L = 1, L_max do
 end for
 ```
 
-### D01 Policy Iteration   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D01 Policy Iteration
 
-기준: - · 바뀐 것: 정책 평가 ↔ 개선 반복 (모델 P 사용)
+Parent: - · Change: alternate policy evaluation and greedy improvement (model p)
 
 ```text
 Input  : MDP model p(s', r | s, a) (FrozenLake env.unwrapped.P)
@@ -179,9 +179,9 @@ until policy_stable   ◀
 Output V ≈ v*, π ≈ π*   ◀
 ```
 
-### D02 Value Iteration   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D02 Value Iteration
 
-기준: D01 · 바뀐 것: 평가 1회 + greedy 개선 결합
+Parent: D01 · Change: max backup instead of expectation
 
 ```text
 Input  : MDP model p(s', r | s, a) (FrozenLake env.unwrapped.P)
@@ -197,9 +197,9 @@ until Δ < θ
 Output π(s) ← argmax_a Σ_{s', r} p(s', r | s, a) [r + γ V(s')]  (≈ π*)   ◀
 ```
 
-### D03 Monte Carlo Prediction   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D03 Monte Carlo Prediction
 
-기준: - · 바뀐 것: episode 반환 평균으로 V 추정
+Parent: - · Change: first-visit average of returns
 
 ```text
 Input  : policy π to evaluate (uniform random)
@@ -216,9 +216,9 @@ for episode = 1, M do
 end for
 ```
 
-### D04 TD(0) Prediction   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D04 TD(0) Prediction
 
-기준: D03 · 바뀐 것: 1-step bootstrap으로 V 추정
+Parent: D03 · Change: one-step bootstrap
 
 ```text
 Input  : policy π to evaluate (uniform random)
@@ -235,9 +235,9 @@ for episode = 1, M do
 end for
 ```
 
-### D05 Monte Carlo Control   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D05 Monte Carlo Control
 
-기준: D03 · 바뀐 것: ε-soft 정책 개선
+Parent: D03 · Change: average returns of (s, a) + ε-greedy improvement
 
 ```text
 Parameters : ε schedule (decaying), discount γ, number of episodes M
@@ -254,9 +254,9 @@ for episode = 1, M do
 end for
 ```
 
-### D06 SARSA   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D06 SARSA
 
-기준: D04 · 바뀐 것: on-policy TD 제어
+Parent: D04 · Change: on-policy TD control
 
 ```text
 Parameters : step size α ∈ (0, 1], ε schedule (decaying), discount γ, number of episodes M
@@ -274,9 +274,9 @@ for episode = 1, M do
 end for
 ```
 
-### D07 Q-Learning (Q-Table)   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D07 Q-Learning (Q-Table)
 
-기준: D06 · 바뀐 것: off-policy max 목표
+Parent: D06 · Change: off-policy max target
 
 ```text
 Parameters : step size α ∈ (0, 1], ε schedule (decaying), discount γ, number of episodes M
@@ -293,9 +293,9 @@ for episode = 1, M do
 end for
 ```
 
-### D08 Expected SARSA   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D08 Expected SARSA
 
-기준: D06 · 바뀐 것: 다음 행동 기댓값 목표
+Parent: D06 · Change: expected value of the next action as the target
 
 ```text
 Parameters : step size α ∈ (0, 1], ε schedule (decaying), discount γ, number of episodes M
@@ -312,9 +312,9 @@ for episode = 1, M do
 end for
 ```
 
-### D09 SARSA(λ)   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D09 SARSA(λ)
 
-기준: D06 · 바뀐 것: eligibility trace
+Parent: D06 · Change: eligibility traces
 
 ```text
 Parameters : α, trace decay λ ∈ [0, 1], ε schedule, γ, number of episodes M   ◀
@@ -334,9 +334,9 @@ for episode = 1, M do
 end for
 ```
 
-### D10 n-step SARSA   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D10 n-step SARSA
 
-기준: D06 · 바뀐 것: n-step 반환
+Parent: D06 · Change: n-step returns
 
 ```text
 Parameters : α, number of steps n, ε schedule, γ, number of episodes M   ◀
@@ -357,9 +357,9 @@ for episode = 1, M do
 end for
 ```
 
-### D11 Dyna-Q   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D11 Dyna-Q
 
-기준: D07 · 바뀐 것: 학습한 모델로 계획 갱신
+Parent: D07 · Change: planning updates from a learned model
 
 ```text
 Parameters : α, ε schedule, γ, number of episodes M, planning steps n   ◀
@@ -380,9 +380,9 @@ for episode = 1, M do
 end for
 ```
 
-### D12 Dyna-Q+   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D12 Dyna-Q+
 
-기준: D11 · 바뀐 것: 오래 안 간 상태에 탐색 보너스
+Parent: D11 · Change: exploration bonus for long-untried (s, a)
 
 ```text
 Parameters : α, ε schedule, γ, number of episodes M, planning steps n, bonus κ   ◀
@@ -404,9 +404,9 @@ for episode = 1, M do
 end for
 ```
 
-### D13 Prioritized Sweeping (Prioritized Value Iteration)   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D13 Prioritized Sweeping
 
-기준: D11 · 바뀐 것: 변화 큰 선행 상태부터 갱신
+Parent: D11 · Change: update predecessors of large changes first
 
 ```text
 Parameters : α, ε schedule, γ, number of episodes M, planning steps n, priority threshold θ   ◀
@@ -428,9 +428,9 @@ for episode = 1, M do
 end for
 ```
 
-### C05 Softmax / Boltzmann Exploration   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C05 Softmax / Boltzmann Exploration
 
-기준: C01 · 바뀐 것: 가치의 softmax로 확률적 선택
+Parent: C01 · Change: softmax over value estimates
 
 ```text
 Input  : k arms with unknown reward distributions R ~ N(q*(a), 1)
@@ -446,9 +446,9 @@ for run = 1, R_n do   (all runs are simulated in parallel)
 end for
 ```
 
-### C06 Thompson Sampling   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### C06 Thompson Sampling
 
-기준: C01 · 바뀐 것: 사후 분포 표본으로 선택 (Beta-Bernoulli / Gaussian)
+Parent: C01 · Change: act on a sample from the posterior
 
 ```text
 Input  : k arms with unknown reward distributions R ~ N(q*(a), 1)
@@ -464,9 +464,9 @@ for run = 1, R_n do   (all runs are simulated in parallel)
 end for
 ```
 
-### D15 Iterative Policy Evaluation   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D15 Iterative Policy Evaluation
 
-기준: - · 바뀐 것: 고정 정책의 V를 Bellman 기대 방정식 반복으로
+Parent: - · Change: repeated Bellman expectation backups
 
 ```text
 Input  : MDP model p(s', r | s, a) (FrozenLake env.unwrapped.P), policy π to evaluate (uniform random)
@@ -482,9 +482,9 @@ until Δ < θ
 Output V ≈ v_π
 ```
 
-### D16 n-step Q-Learning   (◀ = 기준 알고리즘 대비 바뀐 줄, 들여쓰기 1단계 = 공백 4칸)
+### D16 n-step Q-Learning
 
-기준: D07 · 바뀐 것: n-step off-policy 목표 (tree backup 비교)
+Parent: D07 · Change: n-step off-policy target (uncorrected)
 
 ```text
 Parameters : α, number of steps n, ε schedule, γ, number of episodes M   ◀
@@ -505,7 +505,11 @@ for episode = 1, M do
 end for
 ```
 
-## 출처
+## Sources
 
-- 목차: WikiDocs 7888 (Deep Learning Bible 강화학습)
-- 모델 리스트: RL_Model_List.xlsx
+- Table of contents: WikiDocs 7888 (Deep Learning Bible, reinforcement learning)
+- Model list: RL_Model_List.xlsx
+
+## License
+
+MIT (see LICENSE).
